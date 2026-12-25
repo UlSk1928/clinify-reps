@@ -3,7 +3,7 @@ var PRE = (new URLSearchParams(location.search).get('uni')||'').slice(0,80);
 var $ = function(i){return document.getElementById(i)};
 var S = null, camp = '', busy = false, loadedAt = 0, pending = null, shortName = '';
 var YEARS = ['1','2','3','4','5','6','Foundation'];
-var mem = {};
+var mem = {}, editing = false;
 function load(k){try{var v=localStorage.getItem('clinify-'+k);if(v!==null)return JSON.parse(v)}catch(e){}return mem[k]||null}
 function save(k,v){mem[k]=v;try{localStorage.setItem('clinify-'+k,JSON.stringify(v))}catch(e){}}
 var receipts = load('receipts') || {};
@@ -15,10 +15,18 @@ function call(fn,args,ok,bad){
 }
 function once(fn,args,ok,bad){
   var over=false,t=setTimeout(function(){end(bad)},40000);
-  function end(f,v){if(over)return;over=true;clearTimeout(t);f(v)}
+  function end(f,v){if(over)return;over=true;clearTimeout(t);try{f(v)}catch(e){if(f!==bad)bad()}}
   /* Plain text keeps this a simple request, which is all Google accepts from another site. */
-  fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
-    .then(function(r){return r.json()}).then(function(v){if(v&&v.ok)end(ok,v.ok);else end(bad)}).catch(function(){end(bad)});
+  fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args,pass:load('pass')||''})})
+    .then(function(r){return r.json()}).then(function(v){if(v&&v.locked)end(function(){askPass(fn,args,ok,bad)});else if(v&&v.ok)end(ok,v.ok);else end(bad)}).catch(function(){end(bad)});
+}
+/* The tracker answers nothing without the reps' passcode. It is asked for once and kept on this device. */
+var waiting=null;
+function askPass(fn,args,ok,bad){
+  var tried=load('pass');waiting={from:['load','form','done'].filter(function(x){return !$(x).hidden})[0]||'load',go:function(){call(fn,args,ok,bad)}};
+  ['load','form','done'].forEach(function(x){$(x).hidden=true});$('prog').hidden=true;$('lock').hidden=false;
+  $('passgo').disabled=false;$('passgo').textContent='Open';$('passerr').textContent=tried?"That passcode isn't right. Check it with the Clinify team.":'';
+  if(tried){save('pass','');$('pass').value=''}$('pass').focus();
 }
 function net(what){return navigator.onLine===false?"You're offline. Connect and tap again.":"That didn't "+what+". Tap again, it won't count twice."}
 function opt(sel,val,text){var o=document.createElement('option');o.value=val;o.textContent=text;sel.appendChild(o)}
@@ -35,7 +43,7 @@ function used(){return ['onyear','noyear','onsoc','nosoc'].some(function(x){retu
 function open2(){$('yearbox').hidden=!$('onyear').checked;$('socbox').hidden=!$('onsoc').checked}
 function join(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function yrs(a){return (a.length>1?'Years ':'Year ')+join(a)}
-function missing(){var got=current().years[$('uni').value]||[];return [1,2,3,4,5].filter(function(y){return got.indexOf(y)<0})}
+function missing(){var got=(current().years[$('uni').value]||[]).map(Number);return [1,2,3,4,5].filter(function(y){return got.indexOf(y)<0})}
 function tips(){
   var uni=$('uni').value,m=missing();
   $('tip').textContent=(uni&&m.length&&m.length<5?uni+' still needs '+yrs(m)+'. ':'')+
@@ -69,7 +77,7 @@ function marks(){
   });
   $('others').textContent='';$('more').hidden=!left.length;
   left.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='plain';b.textContent='Mark '+nice(c.name);
-    b.onclick=function(){if(busy)return;camp=c.name;fill();$('err').textContent='';show();window.scrollTo(0,0)};$('others').appendChild(b)});
+    b.onclick=function(){if(busy)return;editing=false;camp=c.name;fill();$('err').textContent='';show();window.scrollTo(0,0)};$('others').appendChild(b)});
 }
 function who(open){
   var known=!open&&$('uni').value&&$('name').value.trim().indexOf(' ')>0&&kind()&&stage();
@@ -89,6 +97,8 @@ function fill(p,n){
 }
 function start(s){
   var first=!S,uni=$('uni').value,open=$('mebox').hidden;
+  s.campaigns=s.campaigns||[];s.unis=s.unis||[];
+  s.campaigns.forEach(function(c){c.absent=c.absent||[];c.done=c.done||[];c.years=c.years||{}});
   S=s;loadedAt=Date.now();
   if(!s.campaigns.length||!s.unis.length){$('spin').hidden=true;$('loadtext').textContent='Nothing to post right now. Check back soon.';$('retry').hidden=false;$('prog').hidden=true;S=null;screen('load');return}
   $('uni').textContent='';$('camps').textContent='';
@@ -97,8 +107,8 @@ function start(s){
   if(!s.campaigns.some(function(c){return c.name===camp}))camp=s.campaigns[0].name;
   s.campaigns.forEach(function(c,i){
     var l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span'),m=document.createElement('small');
-    c.absent=c.absent||[];l.className='camp';r.type='radio';r.name='c';r.id='c'+i;m.id='s'+i;t.textContent=nice(c.name);t.appendChild(m);l.appendChild(r);l.appendChild(t);$('camps').appendChild(l);
-    r.onchange=function(){camp=c.name;show()}});
+    l.className='camp';r.type='radio';r.name='c';r.id='c'+i;m.id='s'+i;t.textContent=nice(c.name);t.appendChild(m);l.appendChild(r);l.appendChild(t);$('camps').appendChild(l);
+    r.onchange=function(){camp=c.name;if(editing){editing=false;fill()}$('err').textContent='';show()}});
   $('msg').textContent=s.message;$('msgbox').hidden=!s.message;
   if(first){
     var me=load('me')||{};
@@ -153,29 +163,42 @@ $('go').onclick=function(){
   call('markSent',[c,uni,name,w,note,pending.id,rep],function(r){
     lock(false);
     if(!r||r.error){stop(r?r.error:net('save'));return}
-    pending=null;receipts[key()]={id:r.receipt,w:w,n:note,t:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};save('receipts',receipts);
+    pending=null;editing=false;receipts[key()]={id:r.receipt,w:w,n:note,t:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};save('receipts',receipts);
     var k=current();k.sent=r.sent;if(k.done.indexOf(uni)<0)k.done.push(uni);k.years[uni]=r.years||[];
     who(false);show();window.scrollTo(0,0);$('done').focus();
     try{if(window.confetti)confetti({particleCount:70,spread:75,startVelocity:32,origin:{y:.3},colors:['#41d89f','#8ff0cb','#ffffff'],disableForReducedMotion:true})}catch(e){}
   },function(){lock(false);stop(net('save'))});
 };
 $('edit').onclick=function(){
-  if(busy)return;var r=mine()||{};fill(r.w,r.n);$('err').textContent='';screen('form');window.scrollTo(0,0);
+  if(busy)return;editing=true;var r=mine()||{};fill(r.w,r.n);$('err').textContent='';screen('form');window.scrollTo(0,0);
 };
 $('undo').onclick=function(){
   if(busy)return;busy=true;var b=this;b.textContent='Undoing...';$('err2').textContent='';
   var end=function(){busy=false;b.textContent='Undo, I tapped by mistake'};
   call('undoSent',[mine().id],function(r){
-    end();delete receipts[key()];save('receipts',receipts);fill();
-    screen('form');progress();$('already').hidden=true;call('getState',[],function(s){if(!busy)start(s)},function(){});
+    end();if(r&&r.error){$('err2').textContent=r.error;return}
+    editing=false;delete receipts[key()];save('receipts',receipts);fill();
+    screen('form');progress();$('already').hidden=true;call('getState',[],function(s){if(!busy&&!typing())start(s)},function(){});
   },function(){end();$('err2').textContent=net('undo')});
 };
 /* Opened again later from the Home Screen: get the newest campaign and counts. */
-function typing(){return !$('form').hidden&&used()}
+function typing(){
+  if($('form').hidden)return false;
+  var me=load('me')||{};
+  return !!used()||socs().some(function(i){return i.value})||(!$('who').hidden&&($('name').value.trim()!==(me.name||'')||$('stage').value!==(me.year||'')||kind()!==(me.kind||'')));
+}
 document.addEventListener('visibilitychange',function(){
   if(document.hidden||busy)return;
   fresh();
-  if(!S||Date.now()-loadedAt<300000||typing())return;
+  if(!S){if(!$('retry').hidden)begin();return}
+  if(Date.now()-loadedAt<300000||typing())return;
   loadedAt=Date.now();
   call('getState',[],function(s){if(busy||typing())return;camp='';start(s)},function(){});
 });
+/* Signal is back: open by itself instead of waiting for a tap. */
+window.addEventListener('online',function(){if(!S&&!busy&&!$('retry').hidden)begin()});
+$('lock').onsubmit=function(e){
+  e.preventDefault();var v=$('pass').value.trim();if(!v){$('passerr').textContent='Type the passcode first.';return}
+  save('pass',v);var w=waiting;$('passgo').disabled=true;$('passgo').textContent='Checking...';$('passerr').textContent='';
+  $('lock').hidden=true;$('prog').hidden=!S;$(w.from).hidden=false;w.go();
+};
