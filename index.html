@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Clinify Reps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="For Clinify uni reps: mark that you have posted the promotion.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0e0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clinify Reps">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="Clinify Reps">
+<meta property="og:description" content="Posted the promotion? Mark it here.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ulsk1928.github.io/clinify-reps/">
+<meta property="og:image" content="https://ulsk1928.github.io/clinify-reps/icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css?v=1"></head><body><main>
+<header><img class="logo" src="icon.png" width="46" height="46" alt=""><div><b>Clinify uni reps</b><span id="camp"></span></div></header>
+<section id="load" class="center"><div class="spin" id="spin"></div><p id="loadtext" role="status">Opening...</p><button class="plain" id="retry" type="button" hidden>Try again</button></section>
+<section id="form" hidden>
+<h1>Have you posted it yet?</h1>
+<div class="msg" id="msgbox" hidden><b>Message to post</b><p id="msg"></p><button class="copy" id="copy" type="button">Copy message</button></div>
+<div class="me" id="mebox" hidden><div><b id="mename"></b><span id="meuni"></span></div><button class="plain" id="change" type="button">Change</button></div>
+<div id="who">
+<label for="uni">Your uni</label><select id="uni"></select>
+<label for="name">Your full name</label><input id="name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" spellcheck="false">
+</div>
+<p class="hint" id="already" hidden></p>
+<fieldset><legend>Did you send it to any year group chats?</legend><div class="chips">
+<label><input type="radio" name="y" id="onyear" aria-controls="yearbox"><span>Yes</span></label>
+<label><input type="radio" name="y" id="noyear"><span>No</span></label></div></fieldset>
+<fieldset class="sub" id="yearbox" hidden><legend>Which years?</legend><div class="chips" id="years"></div><button class="plain" id="all" type="button">Tick years 1 to 5</button></fieldset>
+<fieldset><legend>Did you send it to any societies?</legend><div class="chips">
+<label><input type="radio" name="s" id="onsoc" aria-controls="socbox"><span>Yes</span></label>
+<label><input type="radio" name="s" id="nosoc"><span>No</span></label></div></fieldset>
+<fieldset class="sub" id="socbox" hidden><legend>Which society or societies?</legend><div id="socs"></div><button class="plain" id="moresoc" type="button">Add another society</button></fieldset>
+<div class="tip"><b>Every year group needs it</b><span id="tip"></span></div>
+<label for="note">Notes (optional)</label><textarea id="note" maxlength="500" aria-describedby="nhint"></textarea>
+<p class="hint" id="nhint">Anything useful, like replies, questions or which group.</p>
+<div id="prevbox" hidden><label for="which">Campaign</label><select id="which"></select></div>
+<button class="main" id="go" type="button">I've posted it</button>
+<p class="err" id="err" role="alert"></p>
+<p class="center"><button class="plain" id="older" type="button" hidden></button></p>
+</section>
+<section id="done" class="done" hidden tabindex="-1">
+<div class="tick"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0e0e0f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+<h1>Done, thank you!</h1><p id="donetext"></p><div class="tip" style="margin:18px 0 10px"><b id="lefthead"></b><span id="left"></span></div>
+<a class="copy" id="nudge" target="_blank" rel="noopener">Message them on WhatsApp</a>
+<button class="plain" id="edit" type="button">Change my answer</button><br>
+<button class="plain" id="undo" type="button">Undo, I tapped by mistake</button>
+<p class="err" id="err2" role="alert"></p>
+</section>
+<div class="prog" id="prog" hidden><span id="ptext"></span><div class="bar"><i id="pbar"></i></div><details><summary>See which unis have done it</summary><p id="list"></p></details></div>
+<div class="get" id="get" hidden><div><b>Keep it on your Home Screen</b><span id="how"></span><button class="copy" id="install" type="button" hidden>Add it now</button></div><button class="plain" id="nothanks" type="button">Hide</button></div>
+</main>
+<script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+"></script>
+<script>var API = 'https://script.google.com/macros/s/AKfycbyTne3eESwr2DVoS_nCUDFexdx9Q2x85z7k1QKNBS73UU8JsqCmWbOdokOIYGUxPho9/exec';</script>
+<script src="app.js?v=1"></script>
+</body></html>
