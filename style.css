@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0}
 body{background:#0e0e0f;color:#fff;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:460px;margin:0 auto;padding:22px 18px 40px}
+main{max-width:460px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .logo{width:46px;height:46px;flex:none;border-radius:11px}
 header b{display:block;font-size:18px}
@@ -50,13 +50,18 @@ a.copy{display:grid;place-items:center;text-decoration:none;padding:0 14px;margi
 .more{margin:14px 0 8px}
 .more b{display:block;font-size:16px}
 .get{background:#17171b;border-radius:14px;padding:6px 16px;margin-top:26px;font-size:16px;color:#d4d4d8}
-.get summary{color:#fff;font-weight:600;text-decoration:none;display:list-item;padding:9px 0}
 .get ol{padding:0;margin:4px 0 8px;list-style:none;counter-reset:n}
 .get li{counter-increment:n;position:relative;padding:3px 0 3px 42px;margin-bottom:12px;min-height:34px}
 .get li:before{content:counter(n);position:absolute;left:0;top:1px;width:29px;height:29px;border-radius:50%;background:#41d89f;color:#0e0e0f;font-weight:700;display:grid;place-items:center}
 .get li b{color:#fff}
 .get p,.get .copy{margin:4px 0 12px}
 .ic{width:21px;height:21px;fill:none;stroke:#8ff0cb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.big{display:block;border-radius:22px;margin:6px auto 20px}
+#gate h1{text-align:center;margin-bottom:10px}
+#gate .lead{text-align:center;margin:0 0 20px}
+#gate .get{padding:16px 16px 4px;margin-top:20px}
+#gate .hint{margin-top:20px}
+.qr{background:#fff;border-radius:12px;padding:10px;width:200px;height:200px;image-rendering:pixelated}
 .err{color:#ff9a9c;min-height:24px;margin:12px 0 0;font-size:16px}
 .done{text-align:center;padding:26px 0 14px}
 .tick{width:92px;height:92px;border-radius:50%;background:#41d89f;margin:0 auto 18px;display:grid;place-items:center}
