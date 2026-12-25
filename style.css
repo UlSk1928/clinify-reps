@@ -38,9 +38,25 @@ summary{cursor:pointer;color:#8ff0cb;min-height:44px;display:flex;align-items:ce
 .msg p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;color:#d4d4d8;max-height:170px;overflow:auto}
 .copy{width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid #41d89f;background:none;color:#8ff0cb;font-weight:600}
 a.copy{display:grid;place-items:center;text-decoration:none;padding:0 14px;margin:0 0 14px}
-.get{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:#17171b;border-radius:14px;padding:14px 8px 14px 16px;margin-top:26px;font-size:15px;color:#d4d4d8}
-.get b{display:block;color:#fff;font-size:16px;margin-bottom:3px}
-.get .copy{padding:0 14px}
+.camp{display:block;position:relative;margin:0 0 9px;cursor:pointer}
+.camp input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.camp>span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:9px 15px;border:1px solid #5b5b66;border-radius:12px;background:#17171b;font-size:16px;font-weight:500}
+.camp small{font-size:14px;font-weight:400;color:#a1a1aa;text-align:right}
+.camp input:checked+span{background:#143d30;border-color:#41d89f;color:#8ff0cb}
+.camp input:checked+span small{color:#c9f5e3}
+.camp input:focus-visible+span{outline:3px solid #41d89f;outline-offset:2px}
+.camp input:disabled+span{opacity:.55}
+.saved{font-size:15px;margin-top:4px}
+.more{margin:14px 0 8px}
+.more b{display:block;font-size:16px}
+.get{background:#17171b;border-radius:14px;padding:6px 16px;margin-top:26px;font-size:16px;color:#d4d4d8}
+.get summary{color:#fff;font-weight:600;text-decoration:none;display:list-item;padding:9px 0}
+.get ol{padding:0;margin:4px 0 8px;list-style:none;counter-reset:n}
+.get li{counter-increment:n;position:relative;padding:3px 0 3px 42px;margin-bottom:12px;min-height:34px}
+.get li:before{content:counter(n);position:absolute;left:0;top:1px;width:29px;height:29px;border-radius:50%;background:#41d89f;color:#0e0e0f;font-weight:700;display:grid;place-items:center}
+.get li b{color:#fff}
+.get p,.get .copy{margin:4px 0 12px}
+.ic{width:21px;height:21px;fill:none;stroke:#8ff0cb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 .err{color:#ff9a9c;min-height:24px;margin:12px 0 0;font-size:16px}
 .done{text-align:center;padding:26px 0 14px}
 .tick{width:92px;height:92px;border-radius:50%;background:#41d89f;margin:0 auto 18px;display:grid;place-items:center}
