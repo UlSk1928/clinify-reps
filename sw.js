@@ -1,5 +1,5 @@
 // Always tries the newest version first. The saved copy is only for when there is no signal.
-var NAME = 'clinify-reps-3', FILES = ['./', 'style.css?v=3', 'app.js?v=3', 'icon-red.png', 'manifest.json'];
+var NAME = 'clinify-reps-4', FILES = ['./', 'style.css?v=4', 'app.js?v=4', 'gate.js?v=4', 'icon-red.png', 'manifest.json'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(NAME).then(function (c) { return c.addAll(FILES); }));

@@ -17,13 +17,17 @@
 <link rel="apple-touch-icon" sizes="192x192" href="icon-red.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-red.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=3"></head><body><main>
+<link rel="stylesheet" href="style.css?v=4"></head><body><main>
 <header><img class="logo" src="icon-red.png" width="46" height="46" alt=""><div><b>Clinify uni reps</b><span id="camp"></span></div></header>
 <section id="gate" hidden>
 <img class="big" src="icon-red.png" width="96" height="96" alt="">
 <h1 id="gatehead">Add Clinify Reps to your Home Screen</h1>
 <p class="lead" id="gatelead">It takes 10 seconds, then you can mark your posts in a couple of taps.</p>
 <button class="main" id="install" type="button" hidden>Add to Home Screen</button>
+<div id="desksteps" class="center" hidden><img class="qr" src="qr.png" width="200" height="200" alt="QR code for the Clinify Reps link"><p>Scan this with your phone camera.</p></div>
+<fieldset class="pick"><legend>Which phone do you have?</legend><div class="chips">
+<label><input type="radio" name="p" id="isios" aria-controls="steps"><span>iPhone</span></label>
+<label><input type="radio" name="p" id="isdroid" aria-controls="steps"><span>Android</span></label></div></fieldset>
 <div class="get" id="steps">
 <ol id="iossteps" hidden>
 <li id="safari" hidden>Open this page in <b>Safari</b>.</li>
@@ -32,11 +36,11 @@
 <li>Keep <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.</li>
 <li>Open the red <b>Clinify Reps</b> icon on your Home Screen.</li></ol>
 <ol id="droidsteps" hidden>
+<li id="chrome" hidden>Open this page in <b>Chrome</b>.</li>
 <li>Tap the <b>three dots</b> at the top of Chrome.</li>
 <li>Tap <b>Add to Home screen</b>.</li>
 <li>Tap <b>Install</b> or <b>Add</b>.</li>
 <li>Open the red <b>Clinify Reps</b> icon on your Home Screen.</li></ol>
-<div id="desksteps" class="center" hidden><img class="qr" src="qr.png" width="200" height="200" alt="QR code for the Clinify Reps link"><p>Scan this with your phone camera.</p></div>
 </div>
 <p class="hint center" id="have">Already added it? Close this and open <b>Clinify Reps</b> from your Home Screen.</p>
 </section>
@@ -83,5 +87,6 @@
 </main>
 <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+"></script>
 <script>var API = 'https://script.google.com/macros/s/AKfycbyTne3eESwr2DVoS_nCUDFexdx9Q2x85z7k1QKNBS73UU8JsqCmWbOdokOIYGUxPho9/exec';</script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="gate.js?v=4"></script>
 </body></html>

@@ -61,6 +61,11 @@ a.copy{display:grid;place-items:center;text-decoration:none;padding:0 14px;margi
 #gate .lead{text-align:center;margin:0 0 20px}
 #gate .get{padding:16px 16px 4px;margin-top:20px}
 #gate .hint{margin-top:20px}
+.pick{margin:22px 0 0}
+.pick legend{text-align:center;width:100%;margin-bottom:10px}
+.pick .chips{justify-content:center}
+#gate .pick+.get{margin-top:14px}
+#desksteps p{margin-top:10px}
 .qr{background:#fff;border-radius:12px;padding:10px;width:200px;height:200px;image-rendering:pixelated}
 .err{color:#ff9a9c;min-height:24px;margin:12px 0 0;font-size:16px}
 .done{text-align:center;padding:26px 0 14px}
