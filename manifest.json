@@ -1,0 +1,8 @@
+{
+ "name": "Clinify Reps",
+ "short_name": "Clinify Reps",
+ "display": "standalone",
+ "background_color": "#0e0e0f",
+ "theme_color": "#0e0e0f",
+ "icons": [{"src": "icon.png", "sizes": "192x192", "type": "image/png"}]
+}
