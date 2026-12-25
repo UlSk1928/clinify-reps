@@ -1,5 +1,5 @@
 /* Raise this and the number in version.json together. Open apps then update themselves. */
-var V = 5;
+var V = 6;
 /* Same link for ever: when a newer version is out, load it, but never while someone is filling it in. */
 function fresh(){
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
