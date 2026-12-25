@@ -72,7 +72,6 @@ a.copy{display:grid;place-items:center;text-decoration:none;padding:0 14px;margi
 .pick legend{text-align:center;width:100%;margin-bottom:10px}
 
 #gate .pick+.get{margin-top:14px}
-#desk p{margin-top:12px}#desk .qr{margin-top:12px}#desk summary{cursor:pointer}
 .qr{background:#fff;border-radius:12px;padding:10px;width:200px;height:200px;image-rendering:pixelated}
 .err{color:#ff9a9c;margin:12px 0 0;font-size:16px}.err:empty{display:none}
 .done{text-align:center;padding:26px 0 0}.done:focus{outline:none}
@@ -88,4 +87,11 @@ a.copy{display:grid;place-items:center;text-decoration:none;padding:0 14px;margi
 .bar i{display:block;height:100%;background:#41d89f}
 [hidden]{display:none!important}
 
-#desk>summary{color:#8ff0cb}#desk{padding-top:8px;margin-top:12px}
+/* the two links at the bottom: same size, same centre line, same gap */
+#foot{margin-top:20px;padding-top:12px;border-top:1px solid #2a2a30;text-align:center;font-size:15px}
+#foot:not(:has(>:not([hidden]))){display:none}
+#foot details{margin:0;font-size:15px}
+#foot summary{justify-content:center;list-style:none}#foot summary::-webkit-details-marker{display:none}
+#foot .plain{display:block;width:100%;padding:0;font-size:15px}
+#foot p{margin:4px auto 14px;max-width:340px;color:#d4d4d8}
+#foot .qr{display:block;margin:0 auto 14px}
