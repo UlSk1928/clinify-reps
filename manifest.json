@@ -1,6 +1,8 @@
 {
  "name": "Clinify Reps",
  "short_name": "Clinify Reps",
+ "id": "./",
+ "start_url": "./?home=1",
  "display": "standalone",
  "background_color": "#e02d2d",
  "theme_color": "#0e0e0f",

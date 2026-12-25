@@ -1,3 +1,5 @@
+/* Raise this and the number in version.json together. Open apps then update themselves. */
+var V = 3;
 var SITE = 'https://ulsk1928.github.io/clinify-reps/';
 var PRE = (new URLSearchParams(location.search).get('uni')||'').slice(0,80);
 var $ = function(i){return document.getElementById(i)};
@@ -102,7 +104,7 @@ function start(s){
   $('msg').textContent=s.message;$('msgbox').hidden=!s.message;
   if(first){
     var me=load('me')||{};
-    uni=PRE||me.uni||'';$('name').value=me.name||'';$('pre').checked=me.kind==='Pre-clinical';$('clin').checked=me.kind==='Clinical';$('stage').value=me.year||'';open=false;
+    uni=me.uni||PRE||load('link')||'';$('name').value=me.name||'';$('pre').checked=me.kind==='Pre-clinical';$('clin').checked=me.kind==='Clinical';$('stage').value=me.year||'';open=false;
   }
   if(s.unis.indexOf(uni)>=0)$('uni').value=uni;else open=true;
   who(open);show();
@@ -171,26 +173,37 @@ $('undo').onclick=function(){
   },function(){end();$('err2').textContent=net('undo')});
 };
 /* Opened again later from the Home Screen: get the newest campaign and counts. */
+function typing(){return !$('form').hidden&&used()}
 document.addEventListener('visibilitychange',function(){
-  if(document.hidden||busy||!S||Date.now()-loadedAt<300000)return;
-  loadedAt=Date.now();if(!$('form').hidden&&used())return;
-  call('getState',[],function(s){if(!busy)start(s)},function(){});
+  if(document.hidden||busy)return;
+  fresh();
+  if(!S||Date.now()-loadedAt<300000||typing())return;
+  loadedAt=Date.now();
+  call('getState',[],function(s){if(busy||typing())return;camp='';start(s)},function(){});
 });
-/* Home Screen steps. Gone once it is installed, and they stay closed if the rep closes them. */
-var ask=null,ua=navigator.userAgent,onHome=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-var apple=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),droid=/Android/.test(ua);
-function help(){
-  $('get').hidden=onHome;$('install').hidden=!ask;
-  $('iossteps').hidden=!apple;$('droidsteps').hidden=!droid||!!ask;$('desksteps').hidden=apple||droid||!!ask;
-  $('safari').hidden=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN/.test(ua);
+/* Same link for ever: when a newer version is out, load it, but never while someone is filling it in. */
+function fresh(){
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(j.v>V&&!busy&&!typing()&&load('tried')!==j.v){save('tried',j.v);location.reload()}
+  }).catch(function(){});
 }
-$('get').open=(apple||droid)&&load('helpclosed')!==true;
-$('get').addEventListener('toggle',function(){save('helpclosed',!$('get').open)});
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;help()});
-window.addEventListener('appinstalled',function(){onHome=true;help()});
-$('install').onclick=function(){if(ask)ask.prompt();ask=null;help()};
+/* The app only opens from the Home Screen. In a browser, show how to add it. ?here=1 is a way in for the team. */
+var ask=null,ua=navigator.userAgent,q=new URLSearchParams(location.search);
+var apple=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),droid=/Android/.test(ua);
+var onHome=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||q.has('home')||q.has('here');
+function gate(){
+  $('gate').hidden=false;if(PRE)save('link',PRE);
+  /* Without the manifest, iPhone keeps the full link, so a rep's uni comes with it. */
+  if(apple&&document.querySelector('link[rel=manifest]'))document.querySelector('link[rel=manifest]').remove();
+  $('install').hidden=!ask||!droid;
+  $('iossteps').hidden=!apple;$('droidsteps').hidden=!droid||!!ask;$('desksteps').hidden=apple||droid;$('steps').hidden=droid&&!!ask;
+  $('safari').hidden=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN/.test(ua);
+  if(!apple&&!droid){$('gatehead').textContent='Open this on your phone';$('gatelead').textContent='Clinify Reps is a phone app.';$('have').hidden=true}
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;if(!onHome)gate()});
+window.addEventListener('appinstalled',function(){if(onHome)return;$('gatehead').textContent='Added!';$('gatelead').textContent='Now open Clinify Reps from your Home Screen.';$('install').hidden=true;$('steps').hidden=true;$('have').hidden=true});
+$('install').onclick=function(){if(ask)ask.prompt();ask=null;gate()};
 $('share').hidden=!navigator.share;
 $('share').onclick=function(){navigator.share({title:'Clinify Reps',text:'Mark your Clinify promo posts here',url:SITE}).catch(function(){})};
-help();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-begin();
+if(onHome){fresh();begin()}else gate();
