@@ -14,10 +14,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ulsk1928.github.io/clinify-reps/">
 <meta property="og:image" content="https://ulsk1928.github.io/clinify-reps/icon.png">
-<link rel="apple-touch-icon" sizes="192x192" href="icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-red.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=1"></head><body><main>
+<link rel="stylesheet" href="style.css?v=2"></head><body><main>
 <header><img class="logo" src="icon.png" width="46" height="46" alt=""><div><b>Clinify uni reps</b><span id="camp"></span></div></header>
 <section id="load" class="center"><div class="spin" id="spin"></div><p id="loadtext" role="status">Opening...</p><button class="plain" id="retry" type="button" hidden>Try again</button></section>
 <section id="form" hidden>
@@ -27,7 +27,12 @@
 <div id="who">
 <label for="uni">Your uni</label><select id="uni"></select>
 <label for="name">Your full name</label><input id="name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" spellcheck="false">
+<fieldset><legend>Are you a pre-clinical or clinical rep?</legend><div class="chips">
+<label><input type="radio" name="k" id="pre" value="Pre-clinical"><span>Pre-clinical</span></label>
+<label><input type="radio" name="k" id="clin" value="Clinical"><span>Clinical</span></label></div></fieldset>
+<label for="stage">What year are you in?</label><select id="stage"><option value="">Choose your year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option><option>Foundation</option><option>Intercalating</option></select>
 </div>
+<fieldset><legend>Which promotion did you post?</legend><div id="camps"></div></fieldset>
 <p class="hint" id="already" hidden></p>
 <fieldset><legend>Did you send it to any year group chats?</legend><div class="chips">
 <label><input type="radio" name="y" id="onyear" aria-controls="yearbox"><span>Yes</span></label>
@@ -40,23 +45,34 @@
 <div class="tip"><b>Every year group needs it</b><span id="tip"></span></div>
 <label for="note">Notes (optional)</label><textarea id="note" maxlength="500" aria-describedby="nhint"></textarea>
 <p class="hint" id="nhint">Anything useful, like replies, questions or which group.</p>
-<div id="prevbox" hidden><label for="which">Campaign</label><select id="which"></select></div>
 <button class="main" id="go" type="button">I've posted it</button>
 <p class="err" id="err" role="alert"></p>
-<p class="center"><button class="plain" id="older" type="button" hidden></button></p>
 </section>
 <section id="done" class="done" hidden tabindex="-1">
 <div class="tick"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0e0e0f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
-<h1>Done, thank you!</h1><p id="donetext"></p><div class="tip" style="margin:18px 0 10px"><b id="lefthead"></b><span id="left"></span></div>
+<h1>Done, thank you!</h1><p id="donetext"></p><p class="saved" id="saved"></p><div class="tip" style="margin:18px 0 10px"><b id="lefthead"></b><span id="left"></span></div>
 <a class="copy" id="nudge" target="_blank" rel="noopener">Message them on WhatsApp</a>
+<div class="more" id="more" hidden><b>Posted another one too?</b><div id="others"></div></div>
 <button class="plain" id="edit" type="button">Change my answer</button><br>
 <button class="plain" id="undo" type="button">Undo, I tapped by mistake</button>
 <p class="err" id="err2" role="alert"></p>
 </section>
 <div class="prog" id="prog" hidden><span id="ptext"></span><div class="bar"><i id="pbar"></i></div><details><summary>See which unis have done it</summary><p id="list"></p></details></div>
-<div class="get" id="get" hidden><div><b>Keep it on your Home Screen</b><span id="how"></span><button class="copy" id="install" type="button" hidden>Add it now</button></div><button class="plain" id="nothanks" type="button">Hide</button></div>
+<details class="get" id="get" hidden><summary>Put this app on your Home Screen</summary>
+<ol id="iossteps" hidden>
+<li id="safari" hidden>Open this page in <b>Safari</b>.</li>
+<li>Tap <b>Share</b> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.5 12 2.5l4 4M7 10H5v11h14V10h-2"/></svg> at the bottom of the screen. Can't see it? Tap the <b>three dots</b> first.</li>
+<li>Scroll down and tap <b>Add to Home Screen</b> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></li>
+<li>Tap <b>Add</b>. Look for the red Clinify icon.</li></ol>
+<ol id="droidsteps" hidden>
+<li>Tap the <b>three dots</b> at the top of Chrome.</li>
+<li>Tap <b>Add to Home screen</b>.</li>
+<li>Tap <b>Install</b> or <b>Add</b>. Look for the red Clinify icon.</li></ol>
+<p id="desksteps" hidden>Open this page on your phone and the steps will show here.</p>
+<button class="copy" id="install" type="button" hidden>Add it now</button></details>
+<p class="center"><button class="plain" id="share" type="button" hidden>Share this app with another rep</button></p>
 </main>
 <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+"></script>
 <script>var API = 'https://script.google.com/macros/s/AKfycbyTne3eESwr2DVoS_nCUDFexdx9Q2x85z7k1QKNBS73UU8JsqCmWbOdokOIYGUxPho9/exec';</script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body></html>
